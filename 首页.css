@@ -1,0 +1,796 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif;
+            color: #333;
+            background-color: #fff;
+            line-height: 1.6;
+        }
+        /* 通用容器宽度 */
+        .core-width {
+            width: 1440px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* ============================================
+           Banner板块（爱莲说）
+           ============================================ */
+        .banner {
+            width: 100%;
+            min-height: 800px;
+            background-image: url("img/爱廉说.jpg");
+            background-size: cover;
+            background-position: top;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .nav-container {
+            background-color: rgba(80, 80, 80, 0.3);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+        .museum-icon {
+            width: 50%;
+            display: block;
+            object-fit: contain;
+            margin-top: 0.5rem;
+        }
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .nav-item {
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: color 0.2s, font-weight 0.2s;
+            padding: 5px 10px;
+        }
+        .nav-item.active {
+            color: #ff0000;
+            font-weight: bold;
+        }
+        .nav-item:hover {
+            color: #ff0000;
+        }
+        .exhibition-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 5;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        /* ============================================
+           Info-section模块（含红亭/政策图/基础信息）
+           ============================================ */
+        .info-section {
+            background-color: #f8f5f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .info-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .two-img-group {
+            display: flex;
+            gap: 40px;
+            padding: 0 30px;
+            margin-bottom: 20px;
+        }
+        .two-img-group img {
+            width: calc(50% - 20px);
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        /* 纵向红色朝下虚线箭头 */
+        .info-grid {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            padding: 0 20px;
+        }
+        .info-item {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .info-item h4 {
+            font-size: 18px;
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+        .vertical-dashed-arrow {
+            width: 2px;
+            height: 120px;
+            border-left: 2px dashed #ff0000;
+            position: relative;
+        }
+        .vertical-dashed-arrow::after {
+            content: "↓";
+            color: #ff0000;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+        }
+
+        /* ============================================
+           八个模块总容器（两列四行，总背景色#DED6C3）
+           ============================================ */
+        .eight-modules {
+            background-color: #DED6C3;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 650px);
+            grid-template-rows: repeat(4, 380px);
+            gap: 25px;
+            justify-content: center;
+        }
+        /* 模块通用样式 */
+        .module {
+            width: 650px;
+            height: 380px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 100px; /* 用于平滑滚动定位 */
+        }
+        /* 标题样式：前四居左上，后四居中上（上移），大小统一 */
+        .module-title {
+            font-size: 20px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px; /* 标题上移 */
+        }
+        .title-left-top {
+            text-align: left;
+            left: 20px;
+        }
+        .title-middle-top {
+            text-align: center;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* 查看更多通用样式（最新资讯为艳红色） */
+        .more-link {
+            position: absolute;
+            top: 15px; /* 与标题高度一致 */
+            right: 25px; /* 离边缘留距离 */
+            text-decoration: none;
+            font-size: 14px;
+            height: 24px;
+            line-height: 24px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .more-link.red {
+            color: #ff0000; /* 艳红色 */
+            font-weight: bold;
+        }
+        .more-link:hover {
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           模块1：开放时间（时间放大+均匀分布）
+           ============================================ */
+        .time-transport .time-content {
+            position: absolute;
+            top: 60px; /* 标题下方开始 */
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* 均匀分布，不拥挤 */
+        }
+        .time-transport .time-text {
+            color: #E2C886;
+            font-size: 36px; /* 放大时间文字 */
+            font-weight: bold;
+            margin: 0;
+        }
+        .time-transport .small-text {
+            font-size: 22px; /* 放大停止入场文字 */
+            color: #666;
+            margin: 0;
+        }
+        .transport-links {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .transport-links a {
+            width: 206px;
+            height: 78px;
+            background-color: rgba(113, 133, 98, 0.8);
+            color: #fff;
+            text-align: center;
+            line-height: 78px;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .transport-links a:hover {
+            background-color: rgba(113, 133, 98, 1);
+        }
+
+        /* ============================================
+           模块2：最新资讯（时间黑色+均匀排布+纵向分隔线）
+           ============================================ */
+        .news .news-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 18px; /* 均匀排布 */
+            height: calc(100% - 60px);
+            justify-content: center;
+            margin-top: 60px;
+        }
+        .news .news-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .news .news-list li a {
+            flex: 1;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.3s;
+        }
+        .news .news-list li a:hover {
+            color: #8b4513;
+        }
+        .time-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 10px;
+        }
+        .time-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .time-col span {
+            font-size: 14px;
+            color: #000; /* 时间改为黑色 */
+            font-weight: 500;
+        }
+        .time-divider {
+            width: 3px;
+            height: 43px;
+            background-color: #7C8FA4; /* 纵向细长长方形 */
+        }
+        /* 更多资讯展开区域 */
+        .news-more-content {
+            display: none;
+            list-style: none;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 10px;
+        }
+        .news-more-content.show {
+            display: flex;
+        }
+
+        /* ============================================
+           模块3：最新公告（时间黑色+均匀排布）
+           ============================================ */
+        .notice .notice-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 18px; /* 均匀排布 */
+            height: calc(100% - 60px);
+            justify-content: center;
+            margin-top: 60px;
+        }
+        .notice .notice-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .notice .notice-list li a {
+            flex: 1;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 80%;
+            text-align: left; /* 文字偏左 */
+            transition: color 0.3s;
+        }
+        .notice .notice-list li a:hover {
+            color: #8b4513;
+        }
+        .notice-time {
+            font-size: 14px;
+            color: #000; /* 时间改为黑色 */
+            font-weight: 500;
+        }
+
+        /* ============================================
+           模块4：数字展馆（图片留距排列）
+           ============================================ */
+        .digital-gallery .gallery-images {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: calc(100% - 60px);
+            padding: 0 30px; /* 与边缘留距离 */
+            margin-top: 60px;
+        }
+        .gallery-images img {
+            width: 159px;
+            height: 203px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: transform 0.3s;
+        }
+        .gallery-images img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ============================================
+           模块5：陈列展览（标题上移+图片保持36×220比例）
+           ============================================ */
+        .exhibition .module-title {
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .exhibition .module-title span {
+            font-size: 40px;
+            color: #FFCC8A;
+            margin-right: 10px;
+        }
+        .tab-nav {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 60px; /* 标题上移后调整标签位置 */
+            margin-bottom: 15px;
+        }
+        .tab-nav a {
+            padding: 4px 12px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .tab-nav a.active {
+            background-color: #ff0000;
+        }
+        .tab-nav a:not(.active) {
+            background-color: #846031;
+        }
+        .tab-nav a:hover {
+            opacity: 0.8;
+        }
+        .content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100% - 120px);
+            position: relative;
+        }
+        .main-img {
+            width: 307px;
+            height: 171px;
+            object-fit: cover;
+            border-radius: 4px;
+            z-index: 1;
+        }
+        .sidebar-img {
+            position: absolute;
+            object-fit: cover;
+            border-radius: 4px;
+            background-color: rgba(205, 213, 200, 0.6);
+            background-blend-mode: overlay;
+            opacity: 0.6; /* 保持60%透明度 */
+            width: 36px; /* 原比例36×220 */
+            height: 220px;
+            transition: opacity 0.3s;
+        }
+        .sidebar-img:hover {
+            opacity: 0.8;
+        }
+        .top-img {
+            z-index: 3;
+        }
+        .mid-img {
+            z-index: 2;
+        }
+        .left-top {
+            left: 80px;
+            top: 20px; /* 调整位置，低于标签行 */
+        }
+        .left-mid {
+            left: 80px;
+            top: 60px; /* 略高于中间图，低于标签行 */
+        }
+        .right-top {
+            right: 80px;
+            top: 20px; /* 调整位置，低于标签行 */
+        }
+        .right-mid {
+            right: 80px;
+            top: 60px; /* 略高于中间图，低于标签行 */
+        }
+        .sidebar-item {
+            position: absolute;
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            writing-mode: vertical-rl; /* 纵向文字 */
+        }
+
+        /* ============================================
+           模块6：典藏文保（标题上移+图片中心对称+不朝下）
+           ============================================ */
+        .collection .module-title {
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .collection .module-title span {
+            font-size: 40px;
+            color: #846031;
+            margin-right: 10px;
+        }
+        .collection .tab-nav {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 60px; /* 标题上移后调整标签位置 */
+            margin-bottom: 15px;
+        }
+        .collection-images {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: calc(100% - 150px);
+            gap: 20px;
+            margin-top: 20px; /* 不朝下 */
+        }
+        .img-row {
+            display: flex;
+            gap: 50px; /* 中心对称调整间距 */
+        }
+        .collection-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #846031;
+            transition: transform 0.3s;
+        }
+        .collection-img:hover {
+            transform: scale(1.1);
+        }
+        .collection-images a {
+            display: block;
+            text-align: center;
+            margin-top: 5px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .collection-images a:hover {
+            color: #8b4513;
+        }
+        .collection .more-btn {
+            position: absolute;
+            bottom: 30px; /* 中下方位置 */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 31px;
+            background-image: url("img/查看更多背景图.png");
+            background-size: cover;
+            color: #ff0000;
+            font-size: 8px;
+            text-align: center;
+            line-height: 31px;
+            text-decoration: none;
+        }
+
+        /* ============================================
+           模块7：社会教育（标题上移+图片横向排列+高低差）
+           ============================================ */
+        .education .module-title {
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .education .module-title span {
+            font-size: 40px;
+            color: #FFCC8A;
+            margin-right: 10px;
+        }
+        .edu-images {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: calc(100% - 100px);
+            padding: 0 30px;
+            margin-top: 80px; /* 标题上移后调整图片位置 */
+        }
+        .edu-images img {
+            width: 118px;
+            height: 155px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: transform 0.3s;
+        }
+        .edu-images img:hover {
+            transform: translateY(-10px);
+        }
+        .edu-images img:nth-child(2),
+        .edu-images img:nth-child(4) {
+            transform: translateY(-50%); /* 高出自身一半 */
+        }
+        .edu-images img:nth-child(2):hover,
+        .edu-images img:nth-child(4):hover {
+            transform: translateY(-60%);
+        }
+
+        /* ============================================
+           模块8：学术动态（标题上移+文字不超框+图片对齐）
+           ============================================ */
+        .academic .module-title {
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .academic .module-title span {
+            font-size: 40px;
+            color: #846031;
+            margin-right: 10px;
+        }
+        .academic-top {
+            width: 521px;
+            height: 159px;
+            background-color: #A58D6F;
+            border-radius: 4px;
+            margin: 80px auto 20px; /* 标题上移后调整位置 */
+            display: flex;
+            align-items: center;
+            padding: 15px; /* 内部留距，文字不超框 */
+        }
+        .academic-img {
+            width: 207px;
+            height: 155px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        .academic-text {
+            color: #fff;
+            font-size: 12px;
+            line-height: 1.8;
+            width: calc(100% - 222px); /* 确保文字不超框 */
+        }
+        .academic-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 55px; /* 与棕色方块左右对齐 */
+            width: 100%;
+        }
+        .academic-bottom img {
+            width: 90px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: transform 0.3s;
+        }
+        .academic-bottom img:hover {
+            transform: scale(1.1);
+        }
+
+        /* ============================================
+           学习教育区
+           ============================================ */
+        .study-container {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .study-item {
+            flex: 1;
+        }
+        .study-item img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* ============================================
+           页脚
+           ============================================ */
+        .site-footer {
+            background-color: #333;
+            color: #fff;
+            padding: 30px 0;
+            margin-top: 30px;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-qr {
+            display: flex;
+            gap: 15px;
+        }
+        .footer-qr img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .footer-info {
+            line-height: 1.8;
+        }
+        .footer-info p {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        /* ============================================
+           回到顶部按钮
+           ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #8b4513;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, background-color 0.3s;
+            z-index: 999;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background-color: #6b3410;
+        }
+
+        /* ============================================
+           响应式布局
+           ============================================ */
+        @media (max-width: 1440px) {
+            .core-width {
+                width: 100%;
+                padding: 20px;
+            }
+            .eight-modules {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .module {
+                width: 100%;
+            }
+        }
+        @media (max-width: 992px) {
+            .eight-modules {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .module {
+                height: auto;
+                min-height: 380px;
+            }
+            .two-img-group {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .two-img-group img {
+                width: 100%;
+            }
+            .info-grid {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .vertical-dashed-arrow {
+                width: 100%;
+                height: 2px;
+                border-left: none;
+                border-top: 2px dashed #ff0000;
+            }
+            .vertical-dashed-arrow::after {
+                content: "→";
+                transform: translate(-50%, -50%) rotate(0deg);
+                right: -10px;
+                left: auto;
+                top: 50%;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-list {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .study-container {
+                flex-direction: column;
+            }
+            .footer-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+        }
